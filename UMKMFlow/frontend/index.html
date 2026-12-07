@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Dashboard | UMKMFlow</title>
+    <meta
+        name="description"
+        content="Dashboard UMKMFlow untuk mengelola produk, stok, penjualan, dan pelanggan."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <a href="./index.html" class="brand">
+            <span class="brand-icon">
+                <i class="bi bi-box-seam"></i>
+            </span>
+            <span class="brand-text">
+                <strong>UMKMFlow</strong>
+                <small>Business Management</small>
+            </span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="./pages/products.html" class="nav-link">
+                <i class="bi bi-box"></i>
+                <span>Produk</span>
+            </a>
+
+            <a href="./pages/categories.html" class="nav-link">
+                <i class="bi bi-tags"></i>
+                <span>Kategori</span>
+            </a>
+
+            <a href="./pages/stock.html" class="nav-link">
+                <i class="bi bi-arrow-left-right"></i>
+                <span>Manajemen Stok</span>
+            </a>
+
+            <a href="./pages/pos.html" class="nav-link">
+                <i class="bi bi-cart3"></i>
+                <span>Kasir / POS</span>
+            </a>
+
+            <a href="./pages/sales.html" class="nav-link">
+                <i class="bi bi-receipt"></i>
+                <span>Penjualan</span>
+            </a>
+
+            <a href="./pages/customers.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Pelanggan</span>
+            </a>
+
+            <a href="./pages/refunds.html" class="nav-link" data-admin-only>
+                <i class="bi bi-arrow-counterclockwise"></i>
+                <span>Refund</span>
+            </a>
+
+            <a href="./pages/reports.html" class="nav-link" data-admin-only>
+                <i class="bi bi-bar-chart"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="./pages/settings.html" class="nav-link" data-admin-only>
+                <i class="bi bi-gear"></i>
+                <span>Pengaturan</span>
+            </a>
+
+            <a href="./pages/users.html" class="nav-link" data-admin-only>
+                <i class="bi bi-person-gear"></i>
+                <span>Manajemen Pengguna</span>
+            </a>
+        </nav>
+
+            <div class="sidebar-bottom">
+                <a href="./pages/help.html" class="sidebar-help">
+                    <i class="bi bi-info-circle"></i>
+                    <div>
+                        <strong>Butuh Bantuan?</strong>
+                        <span>Kelola tokomu dengan mudah</span>
+                    </div>
+                </a>
+
+                <button type="button" class="logout-button" id="logoutButton">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay untuk tampilan mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitle">Halaman utama</span>
+                        <h1>Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Memuat tanggal...</span>
+                    </div>
+
+                    <div class="profile">
+                        <div class="avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="profile-info">
+                            <strong id="userName">Memuat pengguna...</strong>
+                            <span id="userRole">Memuat peran...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="page-content">
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div>
+                        <span class="welcome-label">RINGKASAN BISNIS</span>
+                        <h2>Selamat Datang di UMKMFlow</h2>
+                        <p>
+                            Pantau aktivitas bisnis dan kelola operasional
+                            tokomu dalam satu tempat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <section class="stats-grid" aria-label="Ringkasan bisnis">
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                        </div>
+
+                        <span class="stat-label">Total Produk</span>
+                        <h3 id="totalProducts">0</h3>
+                        <span class="stat-description">Produk terdaftar</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon blue">
+                                <i class="bi bi-boxes"></i>
+                            </div>
+                        </div>
+
+                        <span class="stat-label">Total Stok</span>
+                        <h3 id="totalStock">0</h3>
+                        <span class="stat-description">Unit persediaan tersedia</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon green">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                        </div>
+
+                        <span class="stat-label">Pendapatan Hari Ini</span>
+                        <h3 id="todayRevenue">Rp0</h3>
+                        <span class="stat-description">Total pendapatan bersih</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon purple">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                        </div>
+
+                        <span class="stat-label">Transaksi Hari Ini</span>
+                        <h3 id="todayTransactions">0</h3>
+                        <span class="stat-description">Transaksi tercatat</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+
+                        <span class="stat-label">Total Pelanggan</span>
+                        <h3 id="totalCustomers">0</h3>
+                        <span class="stat-description">Pelanggan terdaftar</span>
+                    </article>
+
+                </section>
+
+                <!-- Sales Chart and Stock Information -->
+                <section class="content-grid">
+
+                    <div class="panel chart-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Grafik Penjualan</h3>
+                                <p>Ringkasan aktivitas penjualan</p>
+                            </div>
+
+                            <span class="panel-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel stock-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Stok Menipis</h3>
+                                <p>Produk yang perlu diperhatikan</p>
+                            </div>
+
+                            <span class="panel-icon warning">
+                                <i class="bi bi-exclamation-triangle"></i>
+                            </span>
+                        </div>
+
+                        <div class="stock-summary">
+                            <strong id="lowStockProducts">0</strong>
+                            <span>Produk dengan stok rendah</span>
+                        </div>
+
+                        <div class="stock-list" id="lowStockList">
+                            <p class="empty-state">Memuat data stok...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="panel transactions-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Transaksi Terbaru</h3>
+                            <p>Daftar transaksi penjualan terakhir</p>
+                        </div>
+
+                        <a href="./pages/sales.html" class="view-all-link">
+                            Lihat Semua
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Transaksi</th>
+                                    <th>Pelanggan</th>
+                                    <th>Kasir</th>
+                                    <th>Tanggal</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentSalesBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        Memuat data transaksi...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <p>
+                        &copy; 2026 UMKMFlow. Sistem Manajemen Bisnis UMKM.
+                    </p>
+                </footer>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard Script -->
+    <script src="/assets/js/dashboard.js" defer></script>
+</body>
+</html>

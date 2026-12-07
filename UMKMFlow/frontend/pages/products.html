@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Manajemen Produk | UMKMFlow</title>
+    <meta
+        name="description"
+        content="Kelola katalog, harga, kategori, dan stok produk melalui UMKMFlow."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/products.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-box-seam"></i>
+                </span>
+                <span class="brand-text">
+                    <strong>UMKMFlow</strong>
+                    <small>Business Management</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="../index.html" class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="./products.html" class="nav-link active">
+                    <i class="bi bi-box"></i>
+                    <span>Produk</span>
+                </a>
+
+                <a href="./categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori</span>
+                </a>
+
+                <a href="./stock.html" class="nav-link">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Manajemen Stok</span>
+                </a>
+
+                <a href="./pos.html" class="nav-link">
+                    <i class="bi bi-cart3"></i>
+                    <span>Kasir / POS</span>
+                </a>
+
+                <a href="./sales.html" class="nav-link">
+                    <i class="bi bi-receipt"></i>
+                    <span>Penjualan</span>
+                </a>
+
+                <a href="./customers.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Pelanggan</span>
+                </a>
+
+                <a href="./refunds.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span>Refund</span>
+                </a>
+
+                <a href="./reports.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Laporan</span>
+                </a>
+
+                <a href="./settings.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-gear"></i>
+                    <span>Pengaturan</span>
+                </a>
+
+                <a href="./users.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-person-gear"></i>
+                    <span>Manajemen Pengguna</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <a href="./help.html" class="sidebar-help">
+                    <i class="bi bi-headset"></i>
+                    <div>
+                        <strong>Butuh Bantuan?</strong>
+                        <span>Kelola tokomu dengan mudah</span>
+                    </div>
+                </a>
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitle">Menu Utama</span>
+                        <h1>Produk</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-display">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Memuat tanggal...</span>
+                    </div>
+
+                    <div class="profile">
+
+                        <div
+                            class="avatar topbar-user-avatar"
+                            id="userAvatar"
+                        >
+                            A
+                        </div>
+
+                        <div class="profile-info">
+                            <strong
+                                class="topbar-user-name"
+                                id="userName"
+                            >
+                                Memuat pengguna...
+                            </strong>
+
+                            <span
+                                class="topbar-user-role"
+                                id="userRole"
+                            >
+                                Pengguna
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- Products Content -->
+            <section class="products-content">
+
+                <!-- Summary Cards -->
+                <div class="products-summary">
+
+                    <article class="product-summary-card">
+                        <div class="product-summary-icon purple">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div>
+                            <span>Total Produk</span>
+                            <h3 id="totalProducts">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="product-summary-card">
+                        <div class="product-summary-icon blue">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <span>Produk Tersedia</span>
+                            <h3 id="availableProducts">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="product-summary-card">
+                        <div class="product-summary-icon orange">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+
+                        <div>
+                            <span>Stok Menipis</span>
+                            <h3 id="lowStockProducts">0</h3>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Products Panel -->
+                <div class="products-panel">
+
+                    <div class="products-toolbar">
+
+                        <div class="products-toolbar-heading">
+                            <div>
+                                <h2>Daftar Produk</h2>
+                                <p>
+                                    Informasi seluruh produk yang terdaftar di toko.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-add-product"
+                            id="addProductButton"
+                        >
+                            <i class="bi bi-plus-lg"></i>
+                            Tambah Produk
+                        </button>
+
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="products-filters">
+
+                        <div class="product-search">
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="search"
+                                id="productSearch"
+                                placeholder="Cari nama produk atau SKU..."
+                                autocomplete="off"
+                                aria-label="Cari produk"
+                            >
+                        </div>
+
+                        <select
+                            id="categoryFilter"
+                            aria-label="Filter kategori"
+                        >
+                            <option value="">Semua Kategori</option>
+                        </select>
+
+                        <select
+                            id="stockFilter"
+                            aria-label="Filter stok"
+                        >
+                            <option value="">Semua Stok</option>
+                            <option value="available">Tersedia</option>
+                            <option value="low">Stok Menipis</option>
+                            <option value="empty">Stok Habis</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="products-table-wrapper">
+
+                        <table class="products-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>SKU</th>
+                                    <th>Kategori</th>
+                                    <th>Harga Modal</th>
+                                    <th>Harga Jual</th>
+                                    <th>Stok</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td colspan="8" class="table-message">
+                                        Memuat produk...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Products Footer -->
+                    <div class="products-footer">
+
+                        <span id="productCount">
+                            Memuat data produk...
+                        </span>
+
+                        <button
+                            type="button"
+                            id="refreshProductsButton"
+                            class="btn-refresh"
+                        >
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Muat Ulang
+                        </button>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Tambah / Edit Produk -->
+    <div
+        class="product-modal-overlay"
+        id="productModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="productModalTitle"
+    >
+        <div class="product-modal">
+
+            <div class="product-modal-header">
+
+                <div>
+                    <h2 id="productModalTitle">Tambah Produk</h2>
+                    <p>Masukkan informasi produk dengan benar.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeProductModal"
+                    aria-label="Tutup modal"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="product-form-grid">
+
+                    <div class="product-form-field full-width">
+                        <label for="productName">Nama Produk *</label>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            maxlength="180"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productSKU">SKU *</label>
+
+                        <input
+                            type="text"
+                            id="productSKU"
+                            maxlength="100"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productBarcode">Barcode</label>
+
+                        <input
+                            type="text"
+                            id="productBarcode"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="product-form-field full-width">
+                        <label for="productCategory">Kategori</label>
+
+                        <select id="productCategory">
+                            <option value="">Tanpa Kategori</option>
+                        </select>
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productCostPrice">Harga Modal (Rp)</label>
+
+                        <input
+                            type="number"
+                            id="productCostPrice"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productSellingPrice">Harga Jual (Rp) *</label>
+
+                        <input
+                            type="number"
+                            id="productSellingPrice"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productStock">Stok Awal</label>
+
+                        <small>
+                            Jumlah stok saat produk pertama kali ditambahkan.
+                        </small>
+
+                        <input
+                            type="number"
+                            id="productStock"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productMinStock">Batas Minimum Stok</label>
+
+                        <input
+                            type="number"
+                            id="productMinStock"
+                            min="0"
+                            step="1"
+                            value="0"
+                        >
+                    </div>
+
+                    <div class="product-form-field">
+                        <label for="productUnit">Satuan</label>
+
+                        <input
+                            type="text"
+                            id="productUnit"
+                            maxlength="30"
+                            value="pcs"
+                            placeholder="pcs, kg, liter"
+                        >
+                    </div>
+
+                    <div class="product-form-field full-width">
+                        <label for="productImage">Gambar Produk</label>
+
+                        <input
+                            type="file"
+                            id="productImage"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        >
+
+                        <small>
+                            Pilih gambar JPG, PNG, atau WEBP. Maksimal ukuran file 5 MB.
+                        </small>
+
+                        <div
+                            id="productImagePreview"
+                            class="product-image-upload-preview"
+                            hidden
+                        >
+                            <img
+                                id="productImagePreviewImg"
+                                src=""
+                                alt="Pratinjau gambar produk"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="product-form-field full-width">
+                        <label for="productDescription">Deskripsi Produk</label>
+
+                        <textarea
+                            id="productDescription"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Keterangan produk..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="product-modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn-modal-cancel"
+                        id="cancelProductModal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-modal-save"
+                        id="saveProductButton"
+                    >
+                        <i class="bi bi-check-lg"></i>
+                        Simpan Produk
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Script -->
+    <script src="/assets/js/products.js" defer></script>
+</body>
+</html>

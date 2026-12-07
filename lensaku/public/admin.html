@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Lensaku</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <!-- HALAMAN LOGIN -->
+    <main id="loginPage" class="login-wrapper">
+        <section class="login-card">
+            <a class="brand" href="index.html">
+                <span class="brand-icon">L</span>
+                <span>lensaku<span class="brand-dot">.</span></span>
+            </a>
+
+            <p class="eyebrow">AREA ADMINISTRATOR</p>
+            <h1>Selamat datang</h1>
+            <p class="muted">Login untuk mengelola penyewaan kamera Lensaku.</p>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text"
+                    placeholder="Masukkan username" autocomplete="username"
+                    maxlength="50" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password"
+                    placeholder="Masukkan password" autocomplete="current-password"
+                    maxlength="200" required>
+
+                <p id="loginMessage" class="message" role="alert"></p>
+                <button id="loginButton" class="primary-button" type="submit">
+                    Masuk ke Dashboard <span>→</span>
+                </button>
+            </form>
+
+            <a href="index.html" class="back-link">← Kembali ke website</a>
+        </section>
+    </main>
+
+    <!-- HALAMAN DASHBOARD -->
+    <div id="dashboardPage" class="dashboard hidden">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" href="index.html">
+                <span class="brand-icon">L</span>
+                <span>lensaku<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <a class="nav-link active" href="#overview" data-page="overview">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a class="nav-link" href="#orders" data-page="orders">
+                <span>▤</span> Data Pesanan
+            </a>
+
+            <a class="nav-link" href="#products" data-page="products">
+                <span>▧</span> Kelola Produk
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <strong id="adminUsername">Admin</strong>
+                    <span>Administrator</span>
+                </div>
+                <button id="logoutButton" class="logout-button"
+                    type="button" title="Logout">↪</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">MANAJEMEN PENYEWAAN</p>
+                    <h1>Dashboard</h1>
+                    <p class="muted">Pantau dan kelola pesanan pelanggan Lensaku.</p>
+                </div>
+                <a href="index.html" class="website-link">Lihat Website ↗</a>
+            </header>
+
+            <section id="overview" class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon orange">▤</div>
+                    <p>Total Pesanan</p>
+                    <h2 id="totalOrders">0</h2>
+                    <span class="stat-note">Semua pesanan masuk</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon yellow">◷</div>
+                    <p>Menunggu Konfirmasi</p>
+                    <h2 id="waitingOrders">0</h2>
+                    <span class="stat-note">Perlu ditindaklanjuti</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">◈</div>
+                    <p>Sedang Disewa</p>
+                    <h2 id="rentalOrders">0</h2>
+                    <span class="stat-note">Pesanan aktif</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Pesanan Selesai</p>
+                    <h2 id="completedOrders">0</h2>
+                    <span class="stat-note">Penyewaan selesai</span>
+                </article>
+            </section>
+
+            <section id="orders" class="orders-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Daftar Pesanan</h2>
+                        <p class="muted">Data pesanan yang tersimpan di database.</p>
+                    </div>
+                    <button id="refreshButton" class="secondary-button" type="button">
+                        ↻ Muat Ulang
+                    </button>
+                </div>
+
+                <div class="toolbar">
+                    <input id="searchInput" type="search"
+                        placeholder="Cari nama pelanggan atau nomor pesanan..."
+                        aria-label="Cari pesanan">
+                    <select id="statusFilter" aria-label="Filter status">
+                        <option value="">Semua Status</option>
+                        <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                        <option value="Dikonfirmasi">Dikonfirmasi</option>
+                        <option value="Sedang Disewa">Sedang Disewa</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Dibatalkan">Dibatalkan</option>
+                    </select>
+                </div>
+
+                <p id="ordersMessage" class="message" role="status"></p>
+                <div id="ordersContainer" class="orders-container"></div>
+            </section>
+
+            
+            <!-- HALAMAN KELOLA PRODUK -->
+            <section id="products" class="products-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Kelola Produk Kamera</h2>
+                        <p class="muted">Tambah, edit, dan hapus produk penyewaan.</p>
+                    </div>
+                    <button id="addProductButton" class="primary-button add-product-button"
+                        type="button">+ Tambah Produk</button>
+                </div>
+
+                <p id="productsMessage" class="message" role="status"></p>
+
+                <div id="productFormPanel" class="product-form-panel hidden">
+                    <h3 id="productFormTitle">Tambah Produk</h3>
+
+                    <form id="productForm">
+                        <input type="hidden" id="productId">
+
+                        <div class="product-form-grid">
+                            <div>
+                                <label for="productName">Nama Produk</label>
+                                <input id="productName" maxlength="150" required
+                                    placeholder="Contoh: Canon EOS R50">
+                            </div>
+
+                            <div>
+                                <label for="productStock">Jumlah Stok Unit</label>
+                                <input id="productStock" type="number"
+                                    min="0" step="1" required value="1">
+                            </div>
+
+                            <div>
+                                <label for="productBrand">Merek</label>
+                                <input id="productBrand" maxlength="100" required
+                                    placeholder="Contoh: Canon">
+                            </div>
+
+                            <div>
+                                <label for="productCategory">Kategori</label>
+                                <select id="productCategory" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="Kamera">Kamera</option>
+                                    <option value="Lensa">Lensa</option>
+                                    <option value="Audio">Audio</option>
+                                    <option value="Lighting">Lighting</option>
+                                    <option value="Aksesori">Aksesori</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="productPrice">Harga Sewa per Hari (Rp)</label>
+                                <input id="productPrice" type="number" min="0"
+                                    step="1" required placeholder="150000">
+                            </div>
+
+                            <div class="full-width">
+                                <label for="productImageFile">Unggah Gambar Produk</label>
+                                <input id="productImageFile" type="file"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                                <p class="muted">
+                                    Format JPG, PNG, atau WebP. Maksimal 5 MB.
+                                </p>
+
+                                <img id="productImagePreview" class="upload-preview hidden"
+                                    alt="Pratinjau gambar produk">
+
+                                <label for="productImage">URL Gambar (opsional)</label>
+                                <input id="productImage" type="text" maxlength="2000"
+                                    placeholder="/uploads/nama-file.jpg">
+                            </div>
+
+                            <div class="full-width">
+                                <label for="productDescription">Deskripsi</label>
+                                <textarea id="productDescription" rows="4"
+                                    maxlength="10000"
+                                    placeholder="Tuliskan detail dan kondisi produk..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="cancelProductButton" class="secondary-button"
+                                type="button">Batal</button>
+                            <button id="saveProductButton" class="primary-button"
+                                type="submit">Simpan Produk</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="productList" class="product-list"></div>
+            </section>
+
+
+            <footer class="dashboard-footer">
+                © 2026 Lensaku. Admin Dashboard.
+            </footer>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

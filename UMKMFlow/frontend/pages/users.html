@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Manajemen Pengguna — UMKMFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/users.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">
+                <i class="bi bi-box-seam"></i>
+            </span>
+            <span class="brand-text">
+                <strong>UMKMFlow</strong>
+                <small>Business Management</small>
+            </span>
+        </a>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+            <a href="../index.html" class="nav-link">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="./products.html" class="nav-link">
+                <i class="bi bi-box"></i>
+                <span>Produk</span>
+            </a>
+
+            <a href="./categories.html" class="nav-link">
+                <i class="bi bi-tags"></i>
+                <span>Kategori</span>
+            </a>
+
+            <a href="./stock.html" class="nav-link">
+                <i class="bi bi-arrow-left-right"></i>
+                <span>Manajemen Stok</span>
+            </a>
+
+            <a href="./pos.html" class="nav-link">
+                <i class="bi bi-cart3"></i>
+                <span>Kasir / POS</span>
+            </a>
+
+            <a href="./sales.html" class="nav-link">
+                <i class="bi bi-receipt"></i>
+                <span>Penjualan</span>
+            </a>
+
+            <a href="./customers.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Pelanggan</span>
+            </a>
+
+            <a href="./refunds.html" class="nav-link" data-admin-only>
+                <i class="bi bi-arrow-counterclockwise"></i>
+                <span>Refund</span>
+            </a>
+
+            <a href="./reports.html" class="nav-link" data-admin-only>
+                <i class="bi bi-bar-chart"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="./settings.html" class="nav-link" data-admin-only>
+                <i class="bi bi-gear"></i>
+                <span>Pengaturan</span>
+            </a>
+
+            <a href="./users.html" class="nav-link active" data-admin-only>
+                <i class="bi bi-person-gear"></i>
+                <span>Manajemen Pengguna</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="./help.html" class="sidebar-help">
+                <i class="bi bi-headset"></i>
+                <div>
+                    <strong>Butuh Bantuan?</strong>
+                    <span>Kelola tokomu dengan mudah</span>
+                </div>
+            </a>
+
+            <button
+                type="button"
+                class="logout-button"
+                id="logoutButton"
+                title="Keluar"
+                aria-label="Keluar dari akun"
+            >
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Buka atau tutup menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <span class="topbar-subtitle">Menu Utama</span>
+                    <h1>Manajemen Pengguna</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="bi bi-calendar3"></i>
+                    <span id="currentDate">Memuat tanggal...</span>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar topbar-user-avatar" id="userAvatar">A</div>
+
+                    <div class="profile-info">
+                        <strong class="topbar-user-name" id="userName">Administrator Admin</strong>
+                        <span class="topbar-user-role" id="userRole">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- USERS CONTENT -->
+        <section class="users-page">
+
+            <!-- HEADING -->
+            <div class="users-heading">
+                <div>
+                    <h2>Daftar Pengguna</h2>
+                    <p>Kelola akses dan informasi akun pengguna toko.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="addUserButton"
+                >
+                    <i class="bi bi-plus-lg"></i>
+                    Tambah Pengguna
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="users-stat-grid">
+                <div class="user-stat-card">
+                    <div class="user-stat-icon total">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div>
+                        <span>Total Pengguna</span>
+                        <strong id="totalUsers">0</strong>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="user-stat-icon admin">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <div>
+                        <span>Administrator</span>
+                        <strong id="totalAdmins">0</strong>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="user-stat-icon cashier">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <div>
+                        <span>Kasir</span>
+                        <strong id="totalCashiers">0</strong>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="user-stat-icon active">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div>
+                        <span>Akun Aktif</span>
+                        <strong id="activeUsers">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USERS TABLE -->
+            <section class="users-table-card">
+                <div class="users-table-heading">
+                    <div>
+                        <h3>Data Pengguna</h3>
+                        <p>Informasi akun yang terdaftar pada toko.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="refreshUsersButton"
+                    >
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- FILTER TOOLBAR -->
+                <div class="users-toolbar">
+                    <div class="users-search">
+                        <i class="bi bi-search"></i>
+                        <input
+                            type="search"
+                            id="userSearch"
+                            placeholder="Cari nama atau email pengguna..."
+                            aria-label="Cari pengguna berdasarkan nama atau email"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <select
+                        id="userRoleFilter"
+                        class="users-filter"
+                        aria-label="Filter berdasarkan role"
+                    >
+                        <option value="">Semua Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="kasir">Kasir</option>
+                    </select>
+
+                    <select
+                        id="userStatusFilter"
+                        class="users-filter"
+                        aria-label="Filter berdasarkan status"
+                    >
+                        <option value="">Semua Status</option>
+                        <option value="1">Aktif</option>
+                        <option value="0">Nonaktif</option>
+                    </select>
+                </div>
+
+                <!-- TABLE -->
+                <div class="users-table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pengguna</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Tanggal Bergabung</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="users-empty">
+                                    Data pengguna akan ditampilkan di sini.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="users-table-footer">
+                    <span id="usersCount">Menampilkan 0 pengguna</span>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL TAMBAH / EDIT PENGGUNA -->
+<div
+    class="users-modal"
+    id="userModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="userModalTitle"
+    aria-describedby="userModalDescription"
+    aria-hidden="true"
+>
+    <div class="users-modal-content">
+        <div class="users-modal-header">
+            <div>
+                <h3 id="userModalTitle">Tambah Pengguna</h3>
+                <p id="userModalDescription">
+                    Masukkan informasi akun pengguna baru.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeUserModal"
+                aria-label="Tutup modal pengguna"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="userForm" autocomplete="off">
+            <input type="hidden" id="userId">
+
+            <div class="user-form-field">
+                <label for="userFullName">Nama Lengkap</label>
+                <input
+                    type="text"
+                    id="userFullName"
+                    maxlength="100"
+                    minlength="2"
+                    placeholder="Masukkan nama lengkap"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="user-form-field">
+                <label for="userEmail">Email</label>
+                <input
+                    type="email"
+                    id="userEmail"
+                    maxlength="150"
+                    placeholder="contoh@email.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="user-form-field" id="passwordField">
+                <label for="userPassword">Password</label>
+                <input
+                    type="password"
+                    id="userPassword"
+                    minlength="12"
+                    maxlength="72"
+                    placeholder="Minimal 12 karakter"
+                    autocomplete="new-password"
+                >
+                <small>Password minimal 12 karakter.</small>
+            </div>
+
+            <div class="user-form-field">
+                <label for="userRoleSelect">Role Pengguna</label>
+                <select id="userRoleSelect" required>
+                    <option value="kasir">Kasir</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+
+            <div class="user-form-field" id="userStatusField" hidden>
+                <label for="userActiveStatus">Status Akun</label>
+                <select id="userActiveStatus">
+                    <option value="1">Aktif</option>
+                    <option value="0">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="users-modal-actions">
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelUserModal"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="saveUserButton"
+                >
+                    <i class="bi bi-check-lg"></i>
+                    Simpan Pengguna
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL GANTI PASSWORD -->
+<div
+    class="users-modal"
+    id="passwordModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passwordModalTitle"
+    aria-hidden="true"
+>
+    <div class="users-modal-content password-modal-content">
+        <div class="users-modal-header">
+            <div>
+                <h3 id="passwordModalTitle">Ganti Password</h3>
+                <p>Atur password baru untuk akun pengguna.</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closePasswordModal"
+                aria-label="Tutup modal password"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="passwordForm" autocomplete="off">
+            <input type="hidden" id="passwordUserId">
+
+            <div class="user-form-field">
+                <label for="newUserPassword">Password Baru</label>
+                <input
+                    type="password"
+                    id="newUserPassword"
+                    minlength="12"
+                    maxlength="72"
+                    placeholder="Masukkan password baru"
+                    autocomplete="new-password"
+                    required
+                >
+                <small>Password minimal 12 karakter.</small>
+            </div>
+
+            <div class="users-modal-actions">
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelPasswordModal"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="savePasswordButton"
+                >
+                    Simpan Password
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/assets/js/users.js" defer></script>
+
+</body>
+</html>

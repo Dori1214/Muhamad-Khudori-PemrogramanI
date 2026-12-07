@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deret Bilangan Genap Habis Dibagi 3</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #162d59;
+            color: #ffffff;
+            padding: 20px 24px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .card-header p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .output-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .output-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #1e293b;
+            min-width: 210px;
+        }
+
+        .value {
+            color: #0f172a;
+            text-align: right;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .deret-box {
+            background-color: #f1f5f9;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #2a5298;
+        }
+
+        .deret-box .label {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #2a5298;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            margin: 3px 4px 3px 0;
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: #1d4ed8;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .btn-reload {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #2a5298;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-reload:hover {
+            background-color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Deret Bilangan Genap Habis Dibagi 3</h2>
+            <p>Struktur Kendali &amp; Looping JavaScript</p>
+        </div>
+
+        <div class="card-body">
+            <script type="text/javascript">
+                // Input nilai awal dan nilai akhir menggunakan prompt
+                var nilaiAwal = parseInt(prompt("Masukkan Nilai Awal:", "1"));
+                var nilaiAkhir = parseInt(prompt("Masukkan Nilai Akhir:", "30"));
+
+                var deretHTML = "";
+                var banyakBilangan = 0;
+                var jumlahNilai = 0;
+
+                // Proses perulangan dan pengecekan kondisi
+                if (!isNaN(nilaiAwal) && !isNaN(nilaiAkhir) && nilaiAwal <= nilaiAkhir) {
+                    for (var i = nilaiAwal; i <= nilaiAkhir; i++) {
+                        if (i % 2 === 0 && i % 3 === 0) {
+                            deretHTML += "<span class='badge'>" + i + "</span>";
+                            banyakBilangan++;
+                            jumlahNilai += i;
+                        }
+                    }
+                }
+
+                if (deretHTML === "") {
+                    deretHTML = "<span style='color:#64748b; font-style:italic;'>Tidak ada bilangan yang memenuhi syarat</span>";
+                }
+
+                // Menampilkan output sesuai format soal
+                document.write("<div class='output-row'><span class='label'>Nilai Awal :</span><span class='value'>" + (isNaN(nilaiAwal) ? "-" : nilaiAwal) + "</span></div>");
+                document.write("<div class='output-row'><span class='label'>Nilai Akhir :</span><span class='value'>" + (isNaN(nilaiAkhir) ? "-" : nilaiAkhir) + "</span></div>");
+                
+                document.write("<div class='deret-box'>");
+                document.write("<span class='label'>Deret yang tampil :</span>");
+                document.write("<div>" + deretHTML + "</div>");
+                document.write("</div>");
+
+                document.write("<div class='output-row'><span class='label'>Jumlah deret bilangan :</span><span class='value highlight'>" + banyakBilangan + " bilangan</span></div>");
+                document.write("<div class='output-row'><span class='label'>Jumlah nilai bilangan tersebut :</span><span class='value highlight'>" + jumlahNilai + "</span></div>");
+            </script>
+
+            <button class="btn-reload" onclick="location.reload()">Input Ulang Nilai</button>
+        </div>
+    </div>
+
+</body>
+</html>

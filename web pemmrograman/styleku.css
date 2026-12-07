@@ -1,0 +1,16 @@
+/* custom-style.css */
+
+/* Membuat class untuk teks */
+.teks-utama-merah {
+    font-family: tahoma;
+    color: red;
+    font-size: 16pt;
+    font-weight: bold;
+}
+
+/* Membuat class untuk kotak/paragraf */
+.wrapper-kartu {
+    background-color: yellow;
+    padding: 20px;
+    border: 2px dashed red;
+}

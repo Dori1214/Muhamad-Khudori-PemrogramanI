@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latihan Frame - Programming WEB</title>
+</head>
+<!-- Mengatur pembagian frame secara vertikal (baris) -->
+<frameset rows="20%, *, 8%" border="1">
+    <!-- Frame Atas (Header) -->
+    <frame src="header.html" name="atas" scrolling="no">
+    
+    <!-- Bagian Tengah dibagi lagi secara horizontal (kolom untuk menu dan isi) -->
+    <frameset cols="20%, *">
+        <frame src="menu.html" name="menu">
+        <frame src="home.html" name="utama">
+    </frameset>
+    
+    <!-- Frame Bawah (Footer) -->
+    <frame src="footer.html" name="bawah" scrolling="no">
+</frameset>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Pilihan Program - Tugas Pemrograman Web</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .menu-list {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .program-section {
+            display: none; /* Disembunyikan sebelum menu dipilih */
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #bdc3c7;
+        }
+        .hasil-box {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #e8f8f5;
+            border-left: 4px solid #1abc9c;
+            font-weight: bold;
+            color: #16a085;
+            word-wrap: break-word;
+        }
+        .error-box {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #fdedec;
+            border-left: 4px solid #e74c3c;
+            color: #c0392b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Menu Pilihan :</h2>
+    <div class="menu-list">
+        <div>[1] Menghitung Kalkulator</div>
+        <div>[2] Menghitung Luas Trapesium</div>
+        <div>[3] Menghitung Deret</div>
+    </div>
+
+    <div class="form-group">
+        <label for="pilihanMenu">Pilihan Anda :</label>
+        <input type="number" id="pilihanMenu" placeholder="Masukkan angka 1, 2, atau 3" min="1" max="3">
+    </div>
+    <button onclick="prosesPilihanMenu()">Tampilkan Program</button>
+
+    <div id="pesanError" class="error-box" style="display: none;"></div>
+
+    <!-- [1] SECTION KALKULATOR -->
+    <div id="sectionKalkulator" class="program-section">
+        <h3>1. Program Kalkulator Sederhana</h3>
+        <div class="form-group">
+            <label>Angka Pertama:</label>
+            <input type="number" id="angka1" placeholder="Contoh: 10">
+        </div>
+        <div class="form-group">
+            <label>Operator:</label>
+            <select id="operator">
+                <option value="+">Tambah (+)</option>
+                <option value="-">Kurang (-)</option>
+                <option value="*">Kali (*)</option>
+                <option value="/">Bagi (/)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Angka Kedua:</label>
+            <input type="number" id="angka2" placeholder="Contoh: 5">
+        </div>
+        <button onclick="jalankanKalkulator()">Hitung Kalkulator</button>
+        <div id="hasilKalkulator" class="hasil-box" style="display: none;"></div>
+    </div>
+
+    <!-- [2] SECTION LUAS TRAPESIUM -->
+    <div id="sectionTrapesium" class="program-section">
+        <h3>2. Menghitung Luas Trapesium</h3>
+        <div class="form-group">
+            <label>Sisi Atas (a):</label>
+            <input type="number" id="sisiAtas" placeholder="Masukkan panjang sisi atas">
+        </div>
+        <div class="form-group">
+            <label>Sisi Bawah (b):</label>
+            <input type="number" id="sisiBawah" placeholder="Masukkan panjang sisi bawah">
+        </div>
+        <div class="form-group">
+            <label>Tinggi (t):</label>
+            <input type="number" id="tinggi" placeholder="Masukkan tinggi trapesium">
+        </div>
+        <button onclick="jalankanTrapesium()">Hitung Luas Trapesium</button>
+        <div id="hasilTrapesium" class="hasil-box" style="display: none;"></div>
+    </div>
+
+    <!-- [3] SECTION DERET BILANGAN -->
+    <div id="sectionDeret" class="program-section">
+        <h3>3. Menghitung Deret Bilangan</h3>
+        <div class="form-group">
+            <label>Nilai Awal:</label>
+            <input type="number" id="nilaiAwal" placeholder="Contoh: 1">
+        </div>
+        <div class="form-group">
+            <label>Nilai Akhir (Batas):</label>
+            <input type="number" id="nilaiAkhir" placeholder="Contoh: 10">
+        </div>
+        <div class="form-group">
+            <label>Jenis Deret:</label>
+            <select id="jenisDeret">
+                <option value="semua">Semua Bilangan</option>
+                <option value="genap">Bilangan Genap</option>
+                <option value="ganjil">Bilangan Ganjil</option>
+            </select>
+        </div>
+        <button onclick="jalankanDeret()">Tampilkan Deret</button>
+        <div id="hasilDeret" class="hasil-box" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. FUNGSI NAVIGASI MENU UTAMA
+    // ==========================================
+    function sembunyikanSemuaSection() {
+        document.getElementById("sectionKalkulator").style.display = "none";
+        document.getElementById("sectionTrapesium").style.display = "none";
+        document.getElementById("sectionDeret").style.display = "none";
+        document.getElementById("pesanError").style.display = "none";
+    }
+
+    function prosesPilihanMenu() {
+        const pilihan = parseInt(document.getElementById("pilihanMenu").value);
+        sembunyikanSemuaSection();
+
+        switch (pilihan) {
+            case 1:
+                document.getElementById("sectionKalkulator").style.display = "block";
+                break;
+            case 2:
+                document.getElementById("sectionTrapesium").style.display = "block";
+                break;
+            case 3:
+                document.getElementById("sectionDeret").style.display = "block";
+                break;
+            default:
+                tampilkanError("Pilihan tidak valid! Silakan masukkan angka 1, 2, atau 3.");
+        }
+    }
+
+    function tampilkanError(pesan) {
+        const errorBox = document.getElementById("pesanError");
+        errorBox.innerText = pesan;
+        errorBox.style.display = "block";
+    }
+
+    // ==========================================
+    // 2. FUNGSI LOGIKA PERHITUNGAN (MODULAR)
+    // ==========================================
+    
+    // Function Kalkulator
+    function hitungAritmatika(a, b, op) {
+        if (op === "+") return a + b;
+        if (op === "-") return a - b;
+        if (op === "*") return a * b;
+        if (op === "/") {
+            return b !== 0 ? (a / b) : "Tidak bisa dibagi nol!";
+        }
+        return 0;
+    }
+
+    function jalankanKalkulator() {
+        const a = parseFloat(document.getElementById("angka1").value);
+        const b = parseFloat(document.getElementById("angka2").value);
+        const op = document.getElementById("operator").value;
+        const output = document.getElementById("hasilKalkulator");
+
+        if (isNaN(a) || isNaN(b)) {
+            alert("Harap masukkan kedua angka dengan benar!");
+            return;
+        }
+
+        const hasil = hitungAritmatika(a, b, op);
+        output.innerText = `Hasil: ${a} ${op} ${b} = ${hasil}`;
+        output.style.display = "block";
+    }
+
+    // Function Luas Trapesium: L = 0.5 * (a + b) * t
+    function hitungLuasTrapesium(sisiA, sisiB, tinggi) {
+        return 0.5 * (sisiA + sisiB) * tinggi;
+    }
+
+    function jalankanTrapesium() {
+        const a = parseFloat(document.getElementById("sisiAtas").value);
+        const b = parseFloat(document.getElementById("sisiBawah").value);
+        const t = parseFloat(document.getElementById("tinggi").value);
+        const output = document.getElementById("hasilTrapesium");
+
+        if (isNaN(a) || isNaN(b) || isNaN(t)) {
+            alert("Harap isi semua ukuran sisi dan tinggi trapesium!");
+            return;
+        }
+
+        const luas = hitungLuasTrapesium(a, b, t);
+        output.innerHTML = `Rumus: ½ × (${a} + ${b}) × ${t}<br>Luas Trapesium = ${luas}`;
+        output.style.display = "block";
+    }
+
+    // Function Deret Bilangan & Total Jumlahnya
+    function buatDeretBilangan(awal, akhir, jenis) {
+        let daftarAngka = [];
+        let total = 0;
+
+        for (let i = awal; i <= akhir; i++) {
+            if (jenis === "genap" && i % 2 !== 0) continue;
+            if (jenis === "ganjil" && i % 2 === 0) continue;
+            
+            daftarAngka.push(i);
+            total += i;
+        }
+
+        return { daftarAngka, total };
+    }
+
+    function jalankanDeret() {
+        const awal = parseInt(document.getElementById("nilaiAwal").value);
+        const akhir = parseInt(document.getElementById("nilaiAkhir").value);
+        const jenis = document.getElementById("jenisDeret").value;
+        const output = document.getElementById("hasilDeret");
+
+        if (isNaN(awal) || isNaN(akhir)) {
+            alert("Harap masukkan nilai awal dan nilai akhir!");
+            return;
+        }
+        if (awal > akhir) {
+            alert("Nilai awal tidak boleh lebih besar dari nilai akhir!");
+            return;
+        }
+
+        const hasil = buatDeretBilangan(awal, akhir, jenis);
+        output.innerHTML = `Deret (${jenis}): ${hasil.daftarAngka.join(", ")}<br>Jumlah Total Deret = ${hasil.total}`;
+        output.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

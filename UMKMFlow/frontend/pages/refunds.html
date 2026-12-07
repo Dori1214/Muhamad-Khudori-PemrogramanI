@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kelola pengembalian barang dan dana UMKMFlow.">
+
+    <title>Refund | UMKMFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/refunds.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-box-seam"></i>
+                </span>
+                <span class="brand-text">
+                    <strong>UMKMFlow</strong>
+                    <small>Business Management</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="./products.html" class="nav-link">
+                    <i class="bi bi-box"></i>
+                    <span>Produk</span>
+                </a>
+
+                <a href="./categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori</span>
+                </a>
+
+                <a href="./stock.html" class="nav-link">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Manajemen Stok</span>
+                </a>
+
+                <a href="./pos.html" class="nav-link">
+                    <i class="bi bi-cart3"></i>
+                    <span>Kasir / POS</span>
+                </a>
+
+                <a href="./sales.html" class="nav-link">
+                    <i class="bi bi-receipt"></i>
+                    <span>Penjualan</span>
+                </a>
+
+                <a href="./customers.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Pelanggan</span>
+                </a>
+
+                <a href="./refunds.html" class="nav-link active" data-admin-only>
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span>Refund</span>
+                </a>
+
+                <a href="./reports.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Laporan</span>
+                </a>
+
+                <a href="./settings.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-gear"></i>
+                    <span>Pengaturan</span>
+                </a>
+
+                <a href="./users.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-person-gear"></i>
+                    <span>Manajemen Pengguna</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="./help.html" class="sidebar-help">
+                    <i class="bi bi-headset"></i>
+                    <div>
+                        <strong>Butuh Bantuan?</strong>
+                        <span>Kelola tokomu dengan mudah</span>
+                    </div>
+                </a>
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                    title="Keluar"
+                    aria-label="Keluar"
+                >
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitle">Menu Utama</span>
+                        <h1>Refund</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Memuat tanggal...</span>
+                    </div>
+
+                    <div class="profile">
+                        <div class="avatar" id="userAvatar">A</div>
+
+                        <div class="profile-info">
+                            <strong id="userName">Administrator</strong>
+                            <span id="userRole">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="refunds-content">
+
+                <!-- SUMMARY -->
+                <div class="refunds-summary">
+
+                    <article class="refund-summary-card">
+                        <div class="refund-summary-icon purple">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </div>
+
+                        <div>
+                            <span>Total Refund</span>
+                            <h3 id="totalRefunds">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="refund-summary-card">
+                        <div class="refund-summary-icon orange">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+
+                        <div>
+                            <span>Total Dana Dikembalikan</span>
+                            <h3 id="totalRefundAmount">Rp0</h3>
+                        </div>
+                    </article>
+
+                    <article class="refund-summary-card">
+                        <div class="refund-summary-icon blue">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Refund Hari Ini</span>
+                            <h3 id="todayRefunds">0</h3>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- REFUND PANEL -->
+                <section class="refund-panel">
+
+                    <div class="refund-panel-header">
+                        <div>
+                            <h2>Riwayat Refund</h2>
+                            <p>
+                                Daftar pengembalian barang dan dana yang telah diproses.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-new-refund"
+                            id="newRefundButton"
+                        >
+                            <i class="bi bi-plus-lg"></i>
+                            Buat Refund
+                        </button>
+                    </div>
+
+                    <!-- FILTER -->
+                    <div class="refund-filters">
+
+                        <div class="refund-search">
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="search"
+                                id="refundSearch"
+                                placeholder="Cari nomor refund atau invoice..."
+                                aria-label="Cari nomor refund, invoice, atau petugas"
+                            >
+                        </div>
+
+                        <select
+                            id="refundMethodFilter"
+                            aria-label="Filter metode refund"
+                        >
+                            <option value="">Semua Metode</option>
+                            <option value="cash">Tunai</option>
+                            <option value="transfer">Transfer</option>
+                            <option value="qris">QRIS</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="refund-table-wrapper">
+                        <table class="refund-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Nomor Refund</th>
+                                    <th>Nomor Invoice</th>
+                                    <th>Tanggal</th>
+                                    <th>Diproses Oleh</th>
+                                    <th>Metode</th>
+                                    <th>Total Refund</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="refundTableBody">
+                                <tr>
+                                    <td colspan="8" class="refund-table-message">
+                                        Memuat data refund...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="refund-table-footer">
+                        <span id="refundCount">Menampilkan 0 refund</span>
+
+                        <button
+                            type="button"
+                            class="btn-refresh-refund"
+                            id="refreshRefundButton"
+                        >
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Muat Ulang
+                        </button>
+                    </div>
+
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL BUAT REFUND -->
+    <div
+        class="refund-modal-overlay"
+        id="refundModal"
+        aria-hidden="true"
+        tabindex="-1"
+    >
+        <section
+            class="refund-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="refundModalTitle"
+        >
+
+            <div class="refund-modal-header">
+                <div>
+                    <h2 id="refundModalTitle">Buat Refund</h2>
+                    <p>
+                        Pilih transaksi dan barang yang akan dikembalikan.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeRefundModal"
+                    aria-label="Tutup modal refund"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <form id="refundForm">
+
+                <div class="refund-form-field">
+                    <label for="refundSaleId">Nomor Invoice</label>
+
+                    <input
+                        type="text"
+                        id="refundSaleId"
+                        placeholder="Contoh: INV-1790000000000-A1B2C3D4"
+                        maxlength="40"
+                        autocomplete="off"
+                        spellcheck="false"
+                        autocapitalize="characters"
+                        required
+                    >
+
+                    <small>
+                        Masukkan nomor invoice dari halaman Penjualan.
+                        Hanya transaksi berstatus selesai yang dapat direfund.
+                    </small>
+                </div>
+
+                <div class="refund-form-field">
+                    <label for="refundReason">Alasan Pengembalian</label>
+
+                    <textarea
+                        id="refundReason"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Tuliskan alasan pengembalian barang..."
+                    ></textarea>
+                </div>
+
+                <div class="refund-form-field">
+                    <label for="refundMethod">Metode Pengembalian Dana</label>
+
+                    <select id="refundMethod" required>
+                        <option value="cash">Tunai</option>
+                        <option value="transfer">Transfer</option>
+                        <option value="qris">QRIS</option>
+                        <option value="other">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="refund-modal-note">
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Barang yang direfund akan menambah stok secara otomatis
+                        setelah refund berhasil diproses. Nominal pengembalian
+                        dana dihitung oleh sistem.
+                    </span>
+                </div>
+
+                <div class="refund-modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn-refund-cancel"
+                        id="cancelRefundModal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-refund-save"
+                        id="saveRefundButton"
+                    >
+                        <i class="bi bi-check-lg"></i>
+                        Lanjutkan
+                    </button>
+
+                </div>
+            </form>
+
+        </section>
+    </div>
+
+    <!-- MODAL DETAIL REFUND -->
+    <div
+        class="refund-modal-overlay"
+        id="refundDetailModal"
+        aria-hidden="true"
+        tabindex="-1"
+    >
+        <section
+            class="refund-modal refund-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="refundDetailTitle"
+        >
+
+            <div class="refund-modal-header">
+                <div>
+                    <h2 id="refundDetailTitle">Detail Refund</h2>
+                    <p>
+                        Informasi pengembalian barang dan dana.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeRefundDetail"
+                    aria-label="Tutup detail refund"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="refundDetailContent">
+                <p class="refund-table-message">
+                    Pilih refund untuk melihat detailnya.
+                </p>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="/assets/js/refunds.js" defer></script>
+</body>
+</html>

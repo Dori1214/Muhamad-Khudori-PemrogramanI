@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Dasar HTML</title>
+</head>
+<body>
+    <!-- SOAL 1-->
+    <header>
+        <h1>Selamat Datang di Website Latihan HTML</h1>
+        <p>Halaman ini berisi implementasi elemen-elemen dasar HTML.</p>
+    </header>
+
+    <hr>
+
+    <!-- SOAL 2-->
+    <section>
+        <h2>1. Analisis Elemen HTML Dasar</h2>
+        <p>
+            HTML (HyperText Markup Language) adalah bahasa standar untuk membuat dan menyusun struktur halaman web.
+        </p>
+
+        <h3>Daftar Elemen Utama:</h3>
+        <ul>
+            <li><strong>Heading:</strong> Menentukan judul dan hirarki konten.</li>
+            <li><strong>Paragraph:</strong> Membungkus kumpulan teks atau narasi.</li>
+            <li><strong>List:</strong> Menyajikan data terstruktur berurutan maupun tidak.</li>
+            <li><strong>Link:</strong> Menghubungkan antar halaman web.</li>
+            <li><strong>Image:</strong> Menampilkan media gambar pada halaman.</li>
+        </ul>
+
+        <p>
+            Kunjungi <a href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN Web Docs</a> untuk dokumentasi lengkap HTML.
+        </p>
+
+        <h3>Contoh Tampilan Gambar:</h3>
+        <img src="https://via.placeholder.com/300x150" alt="Contoh Gambar Placeholder" width="300" height="150">
+    </section>
+
+    <hr>
+
+    <!-- SOAL 3-->
+    <section>
+        <h2>2. Form Pengiriman Data</h2>
+        <p>
+            Formulir di bawah menggunakan atribut <code>action="proses_login.php"</code> 
+            dan <code>method="POST"</code> untuk mengirim data secara aman.
+        </p>
+
+        <form action="proses_login.php" method="POST">
+            <div>
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+            </div>
+            <br>
+            <div>
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+            </div>
+            <br>
+            <button type="submit">Masuk / Submit</button>
+        </form>
+    </section>
+
+
+    <!--SOAL 4-->
+    <section>
+        <h3>1. Tabel HTML</h3>
+        <p>Digunakan untuk menyajikan data dalam bentuk baris dan kolom.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Buah</th>
+                    <th>Warna</th>
+                    <th>Harga (Kg)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Apel</td>
+                    <td>Merah</td>
+                    <td>Rp 25.000</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Pisang</td>
+                    <td>Kuning</td>
+                    <td>Rp 15.000</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Jeruk</td>
+                    <td>Oranye</td>
+                    <td>Rp 20.000</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>2. Elemen Gambar (Image)</h2>
+        <p>Digunakan untuk menyisipkan gambar ke dalam halaman web menggunakan tag <code>&lt;img&gt;</code>.</p>
+        <img src="https://via.placeholder.com/300x150" alt="Contoh Gambar Placeholder" width="300" height="150">
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>3. Elemen Audio</h2>
+        <p>Digunakan untuk memutar file suara/audio dengan menambahkan atribut <code>controls</code>.</p>
+        <audio controls>
+            <!-- Ganti src dengan link file audio (.mp3, .wav) kamu -->
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>4. Elemen Video</h2>
+        <p>Digunakan untuk memutar file video secara langsung di halaman web.</p>
+        <video width="320" height="240" controls>
+            <!-- Ganti src dengan link file video (.mp4) kamu -->
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Browser Anda tidak mendukung elemen video.
+        </video>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>5. Elemen Iframe (Embedded Web / Map / Video)</h2>
+        <p>Digunakan untuk menyematkan halaman web lain atau peta (seperti Google Maps) ke dalam halaman web kita.</p>
+        <!-- Contoh menyematkan Google Maps -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d106.6!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwMzYnMDAuMCJF!5e0!3m2!1sid!2sid!4v1234567890" 
+                width="400" 
+                height="250" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+        </iframe>
+    </section>
+</body>
+</html>

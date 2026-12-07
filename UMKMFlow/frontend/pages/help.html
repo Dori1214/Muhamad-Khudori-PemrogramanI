@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pusat Bantuan dan panduan penggunaan UMKMFlow">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Pusat Bantuan - UMKMFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/help.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-box-seam"></i>
+                </span>
+                <span class="brand-text">
+                    <strong>UMKMFlow</strong>
+                    <small>Business Management</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="./products.html" class="nav-link">
+                    <i class="bi bi-box"></i>
+                    <span>Produk</span>
+                </a>
+
+                <a href="./categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori</span>
+                </a>
+
+                <a href="./stock.html" class="nav-link">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Manajemen Stok</span>
+                </a>
+
+                <a href="./pos.html" class="nav-link">
+                    <i class="bi bi-cart3"></i>
+                    <span>Kasir / POS</span>
+                </a>
+
+                <a href="./sales.html" class="nav-link">
+                    <i class="bi bi-receipt"></i>
+                    <span>Penjualan</span>
+                </a>
+
+                <a href="./customers.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Pelanggan</span>
+                </a>
+
+                <a href="./refunds.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span>Refund</span>
+                </a>
+
+                <a href="./reports.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Laporan</span>
+                </a>
+
+                <a href="./settings.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-gear"></i>
+                    <span>Pengaturan</span>
+                </a>
+
+                <a href="./users.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-person-gear"></i>
+                    <span>Manajemen Pengguna</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="./help.html" class="sidebar-help active" aria-current="page">
+                    <i class="bi bi-headset"></i>
+                    <div>
+                        <strong>Butuh Bantuan?</strong>
+                        <span>Kelola tokomu dengan mudah</span>
+                    </div>
+                </a>
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                    title="Keluar"
+                    aria-label="Keluar dari akun"
+                >
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitle">Menu Utama</span>
+                        <h1>Pusat Bantuan</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Memuat tanggal...</span>
+                    </div>
+
+                    <div class="profile">
+                        <div class="avatar" id="userAvatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="profile-info">
+                            <strong id="userName">Memuat pengguna...</strong>
+                            <span id="userRole">Memuat peran...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content help-page">
+
+                <!-- HERO -->
+                <section class="help-hero">
+                    <div class="help-hero-content">
+                        <span class="help-eyebrow">
+                            <i class="bi bi-life-preserver"></i>
+                            UMKMFLOW SUPPORT CENTER
+                        </span>
+
+                        <h2>Ada yang bisa kami bantu?</h2>
+
+                        <p>
+                            Temukan panduan, pelajari fitur, dan dapatkan
+                            solusi untuk membantu mengelola bisnismu.
+                        </p>
+
+                        <div class="help-search" role="search">
+                            <i class="bi bi-search"></i>
+                            <input
+                                type="search"
+                                id="helpSearch"
+                                placeholder="Cari panduan atau pertanyaan..."
+                                aria-label="Cari panduan atau pertanyaan bantuan"
+                                autocomplete="off"
+                            >
+                            <button type="button" id="helpSearchButton">
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="help-hero-decoration" aria-hidden="true">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                </section>
+
+                <!-- QUICK ACCESS -->
+                <section class="help-section">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">BANTUAN CEPAT</span>
+                            <h2>Apa yang ingin kamu lakukan?</h2>
+                            <p>Pilih kategori bantuan yang sesuai kebutuhanmu.</p>
+                        </div>
+                    </div>
+
+                    <div class="help-category-grid">
+                        <a href="#user-guides" class="help-category-card">
+                            <span class="help-category-icon blue">
+                                <i class="bi bi-book"></i>
+                            </span>
+                            <div>
+                                <h3>Panduan Penggunaan</h3>
+                                <p>Pelajari cara menggunakan fitur UMKMFlow.</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right category-arrow"></i>
+                        </a>
+
+                        <a href="#faq" class="help-category-card">
+                            <span class="help-category-icon purple">
+                                <i class="bi bi-patch-question"></i>
+                            </span>
+                            <div>
+                                <h3>Pertanyaan Umum</h3>
+                                <p>Temukan jawaban dari pertanyaan yang sering diajukan.</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right category-arrow"></i>
+                        </a>
+
+                        <a href="#contact-support" class="help-category-card">
+                            <span class="help-category-icon green">
+                                <i class="bi bi-headset"></i>
+                            </span>
+                            <div>
+                                <h3>Hubungi Bantuan</h3>
+                                <p>Dapatkan informasi untuk menghubungi pengelola.</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right category-arrow"></i>
+                        </a>
+
+                        <a href="#report-problem" class="help-category-card">
+                            <span class="help-category-icon orange">
+                                <i class="bi bi-exclamation-circle"></i>
+                            </span>
+                            <div>
+                                <h3>Laporkan Masalah</h3>
+                                <p>Sampaikan kendala yang kamu alami.</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right category-arrow"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- USER GUIDES -->
+                <section class="help-section" id="user-guides">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">DOKUMENTASI</span>
+                            <h2>Panduan Penggunaan</h2>
+                            <p>Kenali fungsi setiap modul dalam sistem UMKMFlow.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-grid" id="guideGrid">
+
+                        <article class="guide-card" data-search="dashboard ringkasan bisnis statistik pendapatan transaksi">
+                            <div class="guide-card-icon blue">
+                                <i class="bi bi-grid-1x2"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 01</span>
+                                <h3>Dashboard</h3>
+                                <p>Memahami ringkasan bisnis, statistik, grafik penjualan, dan stok menipis.</p>
+                                <a href="#guide-dashboard">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="produk tambah edit hapus produk harga stok">
+                            <div class="guide-card-icon blue">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 02</span>
+                                <h3>Manajemen Produk</h3>
+                                <p>Mengelola data produk, harga, kategori, dan informasi persediaan.</p>
+                                <a href="#guide-products">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="kategori pengelompokan produk tambah kategori">
+                            <div class="guide-card-icon purple">
+                                <i class="bi bi-tags"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 03</span>
+                                <h3>Kategori</h3>
+                                <p>Mengelompokkan produk agar data lebih terorganisasi.</p>
+                                <a href="#guide-categories">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="stok persediaan barang stok masuk stok keluar">
+                            <div class="guide-card-icon green">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 04</span>
+                                <h3>Manajemen Stok</h3>
+                                <p>Memantau persediaan dan riwayat pergerakan stok barang.</p>
+                                <a href="#guide-stock">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="kasir pos transaksi pembayaran penjualan">
+                            <div class="guide-card-icon orange">
+                                <i class="bi bi-cart3"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 05</span>
+                                <h3>Kasir / POS</h3>
+                                <p>Memproses transaksi penjualan dan pembayaran pelanggan.</p>
+                                <a href="#guide-pos">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="penjualan riwayat transaksi detail transaksi">
+                            <div class="guide-card-icon purple">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 06</span>
+                                <h3>Penjualan</h3>
+                                <p>Melihat riwayat dan informasi transaksi penjualan.</p>
+                                <a href="#guide-sales">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="pelanggan customer kontak data pelanggan">
+                            <div class="guide-card-icon green">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 07</span>
+                                <h3>Pelanggan</h3>
+                                <p>Menyimpan dan mengelola informasi pelanggan toko.</p>
+                                <a href="#guide-customers">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="refund pengembalian dana pembatalan transaksi">
+                            <div class="guide-card-icon orange">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 08</span>
+                                <h3>Refund</h3>
+                                <p>Mengelola pengembalian transaksi sesuai ketentuan toko.</p>
+                                <a href="#guide-refunds">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="laporan report analisis pendapatan">
+                            <div class="guide-card-icon blue">
+                                <i class="bi bi-bar-chart"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 09</span>
+                                <h3>Laporan</h3>
+                                <p>Memahami ringkasan dan informasi laporan bisnis.</p>
+                                <a href="#guide-reports">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="pengaturan settings toko konfigurasi">
+                            <div class="guide-card-icon purple">
+                                <i class="bi bi-gear"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 10</span>
+                                <h3>Pengaturan</h3>
+                                <p>Mengatur informasi dan preferensi aplikasi.</p>
+                                <a href="#guide-settings">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <article class="guide-card" data-search="pengguna user admin akun hak akses">
+                            <div class="guide-card-icon green">
+                                <i class="bi bi-person-gear"></i>
+                            </div>
+                            <div class="guide-card-content">
+                                <span class="guide-number">PANDUAN 11</span>
+                                <h3>Manajemen Pengguna</h3>
+                                <p>Mengelola akun pengguna dan hak akses sistem.</p>
+                                <a href="#guide-users">Pelajari panduan <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <div class="help-empty-state" id="guideEmptyState" hidden>
+                        <i class="bi bi-search"></i>
+                        <p>Panduan yang kamu cari tidak ditemukan.</p>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="help-section" id="faq">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">FAQ</span>
+                            <h2>Pertanyaan yang Sering Diajukan</h2>
+                            <p>Beberapa jawaban untuk membantu penggunaan UMKMFlow.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-list" id="faqList">
+
+                        <details class="faq-item" data-search="login masuk akun tidak bisa login">
+                            <summary>
+                                Bagaimana cara masuk ke UMKMFlow?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Buka halaman login UMKMFlow, kemudian masukkan
+                                    username dan password akun yang telah terdaftar.
+                                    Pastikan informasi akun yang dimasukkan sudah benar.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="lupa password kata sandi akun">
+                            <summary>
+                                Bagaimana jika lupa password?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Hubungi administrator atau pengelola sistem untuk
+                                    mendapatkan bantuan pemulihan akses akun.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="menambahkan produk tambah barang">
+                            <summary>
+                                Bagaimana cara menambahkan produk baru?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Buka menu Produk, pilih tombol Tambah Produk,
+                                    kemudian lengkapi informasi produk sesuai kolom
+                                    yang tersedia dan simpan data.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="stok tidak sesuai persediaan">
+                            <summary>
+                                Mengapa jumlah stok produk berubah?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Perubahan stok dapat terjadi karena transaksi
+                                    penjualan, pengelolaan stok, atau proses refund.
+                                    Periksa riwayat pergerakan stok untuk mengetahui
+                                    detail perubahannya.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="transaksi penjualan tidak muncul">
+                            <summary>
+                                Mengapa transaksi tidak muncul di daftar penjualan?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Periksa koneksi aplikasi dan muat ulang halaman.
+                                    Pastikan transaksi berhasil disimpan sebelum
+                                    memeriksa daftar penjualan kembali.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="hak akses pengguna admin kasir">
+                            <summary>
+                                Apa perbedaan hak akses Admin dan Kasir?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Hak akses Admin digunakan untuk mengelola sistem
+                                    dan fitur administratif. Kasir berfokus pada
+                                    aktivitas operasional seperti transaksi penjualan.
+                                    Fitur yang dapat diakses mengikuti pengaturan
+                                    hak akses pada sistem.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item" data-search="data hilang penyimpanan database">
+                            <summary>
+                                Apakah data yang sudah disimpan akan hilang?
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Data yang berhasil disimpan akan tercatat pada
+                                    database aplikasi. Pastikan server dan database
+                                    berjalan dengan baik serta lakukan pencadangan
+                                    data secara berkala.
+                                </p>
+                            </div>
+                        </details>
+
+                    </div>
+
+                    <div class="help-empty-state" id="faqEmptyState" hidden>
+                        <i class="bi bi-search"></i>
+                        <p>Pertanyaan yang kamu cari tidak ditemukan.</p>
+                    </div>
+                </section>
+
+                <!-- CONTACT SUPPORT -->
+                <section class="help-section" id="contact-support">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">DUKUNGAN</span>
+                            <h2>Hubungi Bantuan</h2>
+                            <p>Butuh bantuan lebih lanjut? Gunakan informasi kontak pengelola.</p>
+                        </div>
+                    </div>
+
+                    <div class="support-contact-card">
+                        <div class="support-contact-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                        <div class="support-contact-content">
+                            <h3>Tim Bantuan UMKMFlow</h3>
+                            <p>
+                                Informasi kontak bantuan akan ditampilkan setelah
+                                alamat email atau nomor WhatsApp pengelola ditentukan.
+                            </p>
+                            <span class="contact-status">
+                                <i class="bi bi-info-circle"></i>
+                                Kontak belum dikonfigurasi
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- REPORT PROBLEM -->
+                <section class="help-section" id="report-problem">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">LAPORAN KENDALA</span>
+                            <h2>Laporkan Masalah</h2>
+                            <p>
+                                Jelaskan kendala yang kamu temukan agar dapat
+                                ditindaklanjuti oleh pengelola.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FORM LAPORAN -->
+                    <div class="report-panel">
+                        <form id="helpReportForm" novalidate>
+                            <div class="report-form-grid">
+
+                                <div class="report-form-group">
+                                    <label for="reportCategory">
+                                        Kategori Masalah <span>*</span>
+                                    </label>
+                                    <select id="reportCategory" name="category" required>
+                                        <option value="">Pilih kategori masalah</option>
+                                        <option value="Bug / Error">Bug / Error</option>
+                                        <option value="Masalah Transaksi">Masalah Transaksi</option>
+                                        <option value="Masalah Stok">Masalah Stok</option>
+                                        <option value="Akun dan Pengguna">Akun dan Pengguna</option>
+                                        <option value="Permintaan Fitur">Permintaan Fitur</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+
+                                <div class="report-form-group">
+                                    <label for="reportPriority">
+                                        Prioritas <span>*</span>
+                                    </label>
+                                    <select id="reportPriority" name="priority" required>
+                                        <option value="Normal" selected>Normal</option>
+                                        <option value="Rendah">Rendah</option>
+                                        <option value="Tinggi">Tinggi</option>
+                                        <option value="Mendesak">Mendesak</option>
+                                    </select>
+                                </div>
+
+                                <div class="report-form-group full-width">
+                                    <label for="reportSubject">
+                                        Judul Masalah <span>*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="reportSubject"
+                                        name="subject"
+                                        maxlength="200"
+                                        placeholder="Contoh: Data produk tidak tersimpan"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="report-form-group full-width">
+                                    <label for="reportMessage">
+                                        Deskripsi Masalah <span>*</span>
+                                    </label>
+                                    <textarea
+                                        id="reportMessage"
+                                        name="message"
+                                        rows="5"
+                                        maxlength="5000"
+                                        placeholder="Jelaskan kendala yang kamu alami secara rinci..."
+                                        required
+                                    ></textarea>
+                                    <small>
+                                        Jelaskan langkah yang dilakukan dan pesan kesalahan jika ada.
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="report-form-footer">
+                                <p>
+                                    <i class="bi bi-shield-check"></i>
+                                    Pastikan laporan tidak berisi password atau informasi rahasia.
+                                </p>
+
+                                <button type="submit" id="submitReportButton">
+                                    <i class="bi bi-send"></i>
+                                    Kirim Laporan
+                                </button>
+                            </div>
+
+                            <div
+                                class="report-feedback"
+                                id="reportFeedback"
+                                role="status"
+                                aria-live="polite"
+                                hidden
+                            ></div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- RIWAYAT LAPORAN -->
+                <section class="help-section" id="support-history">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">RIWAYAT PELAPORAN</span>
+                            <h2 id="supportHistoryTitle">Laporan Saya</h2>
+                            <p>
+                                Pantau status laporan dan tanggapan dari pengelola.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="report-feedback"
+                        id="supportTicketFeedback"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <div
+                        class="ticket-list"
+                        id="supportTicketList"
+                        aria-live="polite"
+                    ></div>
+
+                    <div
+                        class="help-empty-state"
+                        id="supportTicketEmptyState"
+                        hidden
+                    >
+                        <i class="bi bi-inbox"></i>
+                        <p>Belum ada laporan yang dikirim.</p>
+                    </div>
+                </section>
+
+                <!-- GUIDE DETAILS -->
+                <section class="help-section guide-details-section">
+                    <div class="help-section-heading">
+                        <div>
+                            <span class="help-section-label">REFERENSI MODUL</span>
+                            <h2>Ringkasan Cara Penggunaan</h2>
+                            <p>Gambaran singkat alur penggunaan setiap modul.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-detail-list">
+
+                        <article class="guide-detail" id="guide-dashboard">
+                            <h3><i class="bi bi-grid-1x2"></i> Dashboard</h3>
+                            <ol>
+                                <li>Masuk ke halaman Dashboard setelah login.</li>
+                                <li>Periksa ringkasan produk, stok, pendapatan, dan transaksi.</li>
+                                <li>Gunakan grafik penjualan untuk melihat aktivitas bisnis.</li>
+                                <li>Perhatikan informasi stok menipis untuk mengantisipasi kehabisan barang.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-products">
+                            <h3><i class="bi bi-box-seam"></i> Manajemen Produk</h3>
+                            <ol>
+                                <li>Buka menu Produk.</li>
+                                <li>Gunakan tombol tambah untuk mendaftarkan produk.</li>
+                                <li>Lengkapi nama, kategori, harga, dan informasi stok.</li>
+                                <li>Simpan produk dan periksa kembali daftar produk.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-categories">
+                            <h3><i class="bi bi-tags"></i> Kategori</h3>
+                            <ol>
+                                <li>Buka menu Kategori.</li>
+                                <li>Tambahkan nama kategori yang dibutuhkan.</li>
+                                <li>Simpan kategori agar dapat digunakan pada data produk.</li>
+                                <li>Periksa daftar kategori yang sudah tersimpan.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-stock">
+                            <h3><i class="bi bi-arrow-left-right"></i> Manajemen Stok</h3>
+                            <ol>
+                                <li>Buka menu Manajemen Stok.</li>
+                                <li>Pilih produk yang ingin diperiksa atau diperbarui.</li>
+                                <li>Catat perubahan stok sesuai kondisi persediaan.</li>
+                                <li>Periksa riwayat pergerakan stok untuk memastikan perubahan tercatat.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-pos">
+                            <h3><i class="bi bi-cart3"></i> Kasir / POS</h3>
+                            <ol>
+                                <li>Buka menu Kasir / POS.</li>
+                                <li>Pilih produk yang dibeli pelanggan.</li>
+                                <li>Atur jumlah barang dan periksa total pembayaran.</li>
+                                <li>Pilih pelanggan jika diperlukan, lalu selesaikan transaksi.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-sales">
+                            <h3><i class="bi bi-receipt"></i> Penjualan</h3>
+                            <ol>
+                                <li>Buka menu Penjualan.</li>
+                                <li>Gunakan pencarian atau filter jika tersedia.</li>
+                                <li>Pilih transaksi untuk melihat informasi detail.</li>
+                                <li>Periksa tanggal, produk, jumlah, dan total transaksi.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-customers">
+                            <h3><i class="bi bi-people"></i> Pelanggan</h3>
+                            <ol>
+                                <li>Buka menu Pelanggan.</li>
+                                <li>Pilih Tambah Pelanggan.</li>
+                                <li>Masukkan nama dan informasi kontak pelanggan.</li>
+                                <li>Simpan data dan gunakan pencarian untuk menemukannya kembali.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-refunds">
+                            <h3><i class="bi bi-arrow-counterclockwise"></i> Refund</h3>
+                            <ol>
+                                <li>Buka menu Refund.</li>
+                                <li>Cari transaksi yang ingin diproses.</li>
+                                <li>Periksa detail barang dan jumlah yang akan dikembalikan.</li>
+                                <li>Ikuti proses refund sesuai ketentuan dan hak akses yang berlaku.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-reports">
+                            <h3><i class="bi bi-bar-chart"></i> Laporan</h3>
+                            <ol>
+                                <li>Buka menu Laporan.</li>
+                                <li>Pilih jenis atau periode laporan yang diperlukan.</li>
+                                <li>Periksa ringkasan dan rincian data.</li>
+                                <li>Gunakan fitur ekspor jika tersedia.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-settings">
+                            <h3><i class="bi bi-gear"></i> Pengaturan</h3>
+                            <ol>
+                                <li>Buka menu Pengaturan.</li>
+                                <li>Periksa informasi dan konfigurasi yang tersedia.</li>
+                                <li>Ubah bagian yang diperlukan.</li>
+                                <li>Simpan perubahan dan periksa hasilnya.</li>
+                            </ol>
+                        </article>
+
+                        <article class="guide-detail" id="guide-users">
+                            <h3><i class="bi bi-person-gear"></i> Manajemen Pengguna</h3>
+                            <ol>
+                                <li>Buka menu Manajemen Pengguna.</li>
+                                <li>Tambahkan atau pilih akun pengguna.</li>
+                                <li>Atur informasi akun dan hak akses sesuai kebutuhan.</li>
+                                <li>Simpan perubahan dan pastikan akses pengguna sesuai perannya.</li>
+                            </ol>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="footer help-footer">
+                    <p>&copy; 2026 UMKMFlow. Sistem Manajemen Bisnis UMKM.</p>
+                    <a href="../index.html">Kembali ke Dashboard</a>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/help.js" defer></script>
+</body>
+</html>

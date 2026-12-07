@@ -1,0 +1,49 @@
+
+{
+  "name": "umkmflow",
+  "version": "1.0.0",
+  "description": "Sistem Manajemen Stok dan Penjualan UMKM Berbasis Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "umkm",
+    "inventory",
+    "pos",
+    "sales-management"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.7.3",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "pdfkit": "^0.20.2"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.1"
+    },
+    "mysql2": "$mysql2",
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

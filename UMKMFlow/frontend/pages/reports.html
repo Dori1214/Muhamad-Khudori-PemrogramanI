@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laporan penjualan dan analisis performa toko UMKMFlow">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>Laporan Penjualan | UMKMFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/reports.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="/assets/js/reports.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <a href="../index.html" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-box-seam"></i>
+                </span>
+                <span class="brand-text">
+                    <strong>UMKMFlow</strong>
+                    <small>Business Management</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="./products.html" class="nav-link">
+                    <i class="bi bi-box"></i>
+                    <span>Produk</span>
+                </a>
+
+                <a href="./categories.html" class="nav-link">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori</span>
+                </a>
+
+                <a href="./stock.html" class="nav-link">
+                    <i class="bi bi-arrow-left-right"></i>
+                    <span>Manajemen Stok</span>
+                </a>
+
+                <a href="./pos.html" class="nav-link">
+                    <i class="bi bi-cart3"></i>
+                    <span>Kasir / POS</span>
+                </a>
+
+                <a href="./sales.html" class="nav-link">
+                    <i class="bi bi-receipt"></i>
+                    <span>Penjualan</span>
+                </a>
+
+                <a href="./customers.html" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Pelanggan</span>
+                </a>
+
+                <a href="./refunds.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span>Refund</span>
+                </a>
+
+                <a href="./reports.html" class="nav-link active" data-admin-only>
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Laporan</span>
+                </a>
+
+                <a href="./settings.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-gear"></i>
+                    <span>Pengaturan</span>
+                </a>
+
+                <a href="./users.html" class="nav-link" data-admin-only>
+                    <i class="bi bi-person-gear"></i>
+                    <span>Manajemen Pengguna</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="./help.html" class="sidebar-help">
+                    <i class="bi bi-headset"></i>
+                    <div>
+                        <strong>Butuh Bantuan?</strong>
+                        <span>Kelola tokomu dengan mudah</span>
+                    </div>
+                </a>
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                    title="Keluar"
+                    aria-label="Keluar"
+                >
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <span class="topbar-subtitle">Menu Utama</span>
+                        <h1>Laporan Penjualan</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-display">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate">Memuat tanggal...</span>
+                    </div>
+
+                    <div class="profile">
+                        <div class="avatar" id="userAvatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="profile-info">
+                            <strong id="userName">Memuat pengguna...</strong>
+                            <span id="userRole">Memuat peran...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- REPORT CONTENT -->
+            <section class="reports-content" aria-label="Laporan penjualan">
+
+                <!-- FILTER -->
+                <div class="report-filter-card">
+                    <div class="filter-heading">
+                        <div>
+                            <h2>
+                                <i class="bi bi-funnel"></i>
+                                Filter Laporan
+                            </h2>
+
+                            <p>
+                                Pilih periode laporan yang ingin ditampilkan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="reportFilterForm" class="report-filter-form">
+                        <div class="filter-field">
+                            <label for="startDate">Tanggal Mulai</label>
+                            <input
+                                type="date"
+                                id="startDate"
+                                name="startDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="endDate">Tanggal Selesai</label>
+                            <input
+                                type="date"
+                                id="endDate"
+                                name="endDate"
+                                required
+                            >
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="filterButton"
+                        >
+                            <i class="bi bi-search"></i>
+                            Tampilkan
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="resetFilterButton"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </button>
+                    </form>
+                </div>
+
+                <!-- SUMMARY -->
+                <div class="report-summary-grid">
+                    <div class="report-stat-card">
+                        <div class="report-stat-icon purple">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+
+                        <div>
+                            <span>Total Pendapatan</span>
+                            <h3 id="totalRevenue">Rp0</h3>
+                            <small>Transaksi berhasil</small>
+                        </div>
+                    </div>
+
+                    <div class="report-stat-card">
+                        <div class="report-stat-icon blue">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <div>
+                            <span>Total Transaksi</span>
+                            <h3 id="totalTransactions">0</h3>
+                            <small>Jumlah penjualan</small>
+                        </div>
+                    </div>
+
+                    <div class="report-stat-card">
+                        <div class="report-stat-icon orange">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <div>
+                            <span>Rata-rata Penjualan</span>
+                            <h3 id="averageSale">Rp0</h3>
+                            <small>Per transaksi</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SALES CHART -->
+                <div class="report-chart-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Grafik Penjualan</h2>
+                            <p>Ringkasan pendapatan berdasarkan tanggal.</p>
+                        </div>
+
+                        <span
+                            class="chart-period-label"
+                            id="chartPeriodLabel"
+                        >
+                            Semua periode
+                        </span>
+                    </div>
+
+                    <div class="report-chart-container">
+                        <canvas
+                            id="reportSalesChart"
+                            role="img"
+                            aria-label="Grafik pendapatan penjualan berdasarkan tanggal"
+                        >
+                            Grafik penjualan UMKMFlow.
+                        </canvas>
+                    </div>
+                </div>
+
+                <!-- TRANSACTION TABLE -->
+                <div class="report-table-card">
+                    <div class="section-heading report-table-heading">
+                        <div>
+                            <h2>Rincian Transaksi</h2>
+                            <p>Daftar transaksi pada periode yang dipilih.</p>
+                        </div>
+
+                        <div class="export-actions">
+                            <button
+                                type="button"
+                                class="btn-export excel"
+                                id="exportExcelButton"
+                                aria-label="Ekspor laporan ke Excel"
+                            >
+                                <i class="bi bi-file-earmark-excel"></i>
+                                Excel
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn-export pdf"
+                                id="exportPdfButton"
+                                aria-label="Ekspor laporan ke PDF"
+                            >
+                                <i class="bi bi-file-earmark-pdf"></i>
+                                PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="report-table-wrapper">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">No.</th>
+                                    <th scope="col">Invoice</th>
+                                    <th scope="col">Tanggal</th>
+                                    <th scope="col">Kasir</th>
+                                    <th scope="col">Pelanggan</th>
+                                    <th scope="col">Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportTableBody" aria-live="polite">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Pilih periode untuk menampilkan laporan.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="report-table-footer">
+                        <span id="reportCount" aria-live="polite">
+                            Belum ada data laporan
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

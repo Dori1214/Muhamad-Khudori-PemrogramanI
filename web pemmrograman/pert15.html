@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Sederhana JavaScript</title>
+</head>
+<body>
+
+    <h2>Form Sambutan Project Website</h2>
+    <button onclick="jalankanProject()">Mulai Program</button>
+
+    <script>
+        function jalankanProject() {
+            // 1. Menggunakan Prompt untuk meminta input nama
+            let nama = prompt("Masukkan nama Anda:");
+
+            // Mengecek apakah nama diisi atau dibatalkan
+            if (nama) {
+                // 2. Menggunakan Confirm untuk konfirmasi pilihan
+                let lanjut = confirm("Halo " + nama + ", apakah Anda ingin melanjutkan ke halaman utama?");
+
+                if (lanjut) {
+                    // 3. Menggunakan Alert jika pengguna memilih OK
+                    alert("Selamat datang, " + nama + "! Anda berhasil masuk.");
+                } else {
+                    // 4. Menggunakan Alert jika pengguna memilih Cancel
+                    alert("Baik, akses dibatalkan.");
+                }
+            } else {
+                alert("Nama tidak boleh dikosongkan!");
+            }
+        }
+    </script>
+
+</body>
+</html>
